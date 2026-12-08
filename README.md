@@ -81,6 +81,8 @@ Python 3.13, PyTorch 2.14.1, timm 1.0.31, peft 0.22.0, scikit-learn 1.6.1, numpy
 
 The demo is a web interface (React) served by a small FastAPI backend that runs the real CAR-LoRA model (`car_w_s0_lam5`): upload a dermoscopic image, read the calibrated scores of the 7 classes, and switch to the attention map (Grad-CAM) with an adjustable overlay. A permanent notice states that it is not a medical device.
 
+![Demo interface: dermatoscope-style lens on the left, scores and model card on the right](docs/demo_home.png)
+
 **On Colab (simplest):** open [`demo/CARLoRA_demo_colab.ipynb`](https://colab.research.google.com/github/Nour-Ghribi/carlora-skin-lesion-classification/blob/main/demo/CARLoRA_demo_colab.ipynb), choose a T4 GPU, run all, and open the printed link. The weights are read from `MyDrive/CARLoRA/carlora_runs/vit_runs/car_w_s0_lam5/best_trainable.pt`. An optional cell creates a temporary public link.
 
 **Locally:**
