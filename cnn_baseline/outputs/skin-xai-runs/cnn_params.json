@@ -1,0 +1,13 @@
+{
+ "baseline_ce_s0": 1175015,
+ "efficientnet_b0_ce_s0": 4016515,
+ "efficientnet_b0_ce_s1": 4016515,
+ "efficientnet_b0_ce_s2": 4016515,
+ "efficientnet_b0_focal_s0": 4016515,
+ "efficientnet_b0_ls_s0": 4016515,
+ "efficientnet_b0_sampler_s0": 4016515,
+ "efficientnet_b0_wce_s0": 4016515,
+ "efficientnet_b0_wce_s1": 4016515,
+ "efficientnet_b0_wce_s2": 4016515,
+ "resnet50_ce_s0": 23522375
+}
