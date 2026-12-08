@@ -47,6 +47,7 @@ Phase 2 reuses the phase-1 split, augmentations, corruption families and XAI pro
 
 ```
 cnn_baseline/                      phase 1: CNN pipeline (src/, run_all.sh, notebook, first Gradio app)
+cnn_baseline/outputs/              phase 1: results of the 11 CNN runs (metrics, curves, logits, split)
 notebooks/CARLoRA_FINAL_v3.ipynb   phase 2: full pipeline (checks, training, evaluation, robustness, XAI, tables)
 notebooks/history/                 earlier version of the phase-2 notebook (overnight GPU run)
 demo/server.py                     demo backend (FastAPI): model, calibrated scores, Grad-CAM
