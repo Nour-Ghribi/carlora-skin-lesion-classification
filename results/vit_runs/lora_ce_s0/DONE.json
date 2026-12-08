@@ -1,0 +1,8 @@
+{
+ "status": "arrêt précoce",
+ "best_val_f1": 0.7560819080966045,
+ "best_epoch": 6,
+ "epochs_run": 12,
+ "mean_epoch_sec": 106.9412064353625,
+ "peak_mem_gb": 1.38
+}

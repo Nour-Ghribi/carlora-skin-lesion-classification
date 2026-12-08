@@ -1,0 +1,20 @@
+[
+ {
+  "variant": "lora_ce",
+  "sec_per_batch": 0.522,
+  "images_per_sec": 61.3,
+  "epoch_min": 2.3,
+  "run_max_min": 35.2,
+  "peak_mem_gb": 1.38,
+  "cons_moyenne": 0.0
+ },
+ {
+  "variant": "car_w",
+  "sec_per_batch": 0.837,
+  "images_per_sec": 38.2,
+  "epoch_min": 4.0,
+  "run_max_min": 59.3,
+  "peak_mem_gb": 2.6,
+  "cons_moyenne": 0.004402756539639086
+ }
+]

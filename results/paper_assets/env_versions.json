@@ -1,0 +1,13 @@
+{
+ "python": "3.13.16",
+ "torch": "2.14.1+cu130",
+ "timm": "1.0.31",
+ "peft": "0.22.0",
+ "sklearn": "1.6.1",
+ "numpy": "2.4.6",
+ "gpu": "Tesla T4",
+ "gpu_mem_gb": 15.6,
+ "amp": "torch.float16",
+ "batch": 32,
+ "workers": 2
+}

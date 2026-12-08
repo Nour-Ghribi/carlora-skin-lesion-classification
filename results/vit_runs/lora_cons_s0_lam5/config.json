@@ -1,0 +1,50 @@
+{
+ "run": "lora_cons_s0_lam5",
+ "variant": "lora_cons",
+ "sup": "ce",
+ "cons": true,
+ "weighted": false,
+ "seed": 0,
+ "lambda": 5.0,
+ "epochs": 15,
+ "patience": 5,
+ "warmup_epochs": 1,
+ "lr_lora": 0.0005,
+ "lr_head": 0.001,
+ "weight_decay": 0.0001,
+ "batch": 32,
+ "img": 224,
+ "backbone": "vit_small_patch14_reg4_dinov2.lvd142m",
+ "pretrained": true,
+ "lora": {
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0.1,
+  "targets": ".*blocks\\.\\d+\\.attn\\.(qkv|proj)"
+ },
+ "cb_beta": 0.999,
+ "cb_weights": [
+  0.9964527487754822,
+  0.6535865664482117,
+  0.37042996287345886,
+  2.4362668991088867,
+  0.362278550863266,
+  0.20251965522766113,
+  1.9784656763076782
+ ],
+ "trainable_params": 223879,
+ "splits_sha256": "0a0c8fcdc7628b85681415011172f22b0d36c8df56b9a34314a158346457c131",
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.14.1+cu130",
+  "timm": "1.0.31",
+  "peft": "0.22.0",
+  "sklearn": "1.6.1",
+  "numpy": "2.4.6",
+  "gpu": "Tesla T4",
+  "gpu_mem_gb": 15.6,
+  "amp": "torch.float16",
+  "batch": 32,
+  "workers": 2
+ }
+}

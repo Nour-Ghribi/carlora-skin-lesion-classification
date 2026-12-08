@@ -1,0 +1,31 @@
+run,famille,statut,niveau,n_images,F1 propre,F1 macro,sens. mel
+efficientnet_b0_sampler_s0,blur,vue,0.0,271,0.669747572917932,0.669747572917932,0.7
+efficientnet_b0_sampler_s0,blur,vue,1.0,271,0.669747572917932,0.679855158322842,0.7
+efficientnet_b0_sampler_s0,blur,vue,2.0,271,0.669747572917932,0.6336665807835343,0.26
+efficientnet_b0_sampler_s0,blur,vue,4.0,271,0.669747572917932,0.19638584642758847,0.0
+efficientnet_b0_sampler_s0,blur,vue,8.0,271,0.669747572917932,0.1261097356318512,0.0
+efficientnet_b0_sampler_s0,noise,non vue,0.0,271,0.669747572917932,0.669747572917932,0.7
+efficientnet_b0_sampler_s0,noise,non vue,5.0,271,0.669747572917932,0.6571539864572998,0.72
+efficientnet_b0_sampler_s0,noise,non vue,10.0,271,0.669747572917932,0.6004966502942348,0.68
+efficientnet_b0_sampler_s0,noise,non vue,20.0,271,0.669747572917932,0.44272832681170143,0.68
+efficientnet_b0_sampler_s0,noise,non vue,40.0,271,0.669747572917932,0.0697156593144536,0.0
+efficientnet_b0_sampler_s0,jpeg_quality,non vue,95.0,271,0.669747572917932,0.6856935601594477,0.72
+efficientnet_b0_sampler_s0,jpeg_quality,non vue,50.0,271,0.669747572917932,0.6825841849697661,0.56
+efficientnet_b0_sampler_s0,jpeg_quality,non vue,20.0,271,0.669747572917932,0.5990804735946605,0.34
+efficientnet_b0_sampler_s0,jpeg_quality,non vue,10.0,271,0.669747572917932,0.34368175811146834,0.2
+efficientnet_b0_sampler_s0,jpeg_quality,non vue,5.0,271,0.669747572917932,0.13583083611711963,0.0
+efficientnet_b0_sampler_s0,brightness,vue,1.0,271,0.669747572917932,0.669747572917932,0.7
+efficientnet_b0_sampler_s0,brightness,vue,0.7,271,0.669747572917932,0.634358424983425,0.66
+efficientnet_b0_sampler_s0,brightness,vue,0.5,271,0.669747572917932,0.5178376338098026,0.38
+efficientnet_b0_sampler_s0,brightness,vue,1.5,271,0.669747572917932,0.4272642147229129,0.6
+efficientnet_b0_sampler_s0,brightness,vue,2.0,271,0.669747572917932,0.19949732827489122,0.22
+efficientnet_b0_sampler_s0,contrast,vue,1.0,271,0.669747572917932,0.669747572917932,0.7
+efficientnet_b0_sampler_s0,contrast,vue,0.7,271,0.669747572917932,0.6766515628854621,0.46
+efficientnet_b0_sampler_s0,contrast,vue,0.5,271,0.669747572917932,0.5883581281525984,0.18
+efficientnet_b0_sampler_s0,contrast,vue,1.5,271,0.669747572917932,0.6221672565919075,0.78
+efficientnet_b0_sampler_s0,contrast,vue,2.0,271,0.669747572917932,0.5286868599568265,0.74
+efficientnet_b0_sampler_s0,occlusion,"partielle (RandomErasing dans t0, comme les CNN)",0.0,271,0.669747572917932,0.669747572917932,0.7
+efficientnet_b0_sampler_s0,occlusion,"partielle (RandomErasing dans t0, comme les CNN)",0.1,271,0.669747572917932,0.554698009580499,0.8
+efficientnet_b0_sampler_s0,occlusion,"partielle (RandomErasing dans t0, comme les CNN)",0.2,271,0.669747572917932,0.46328948992049096,0.7
+efficientnet_b0_sampler_s0,occlusion,"partielle (RandomErasing dans t0, comme les CNN)",0.3,271,0.669747572917932,0.4316156856571291,0.58
+efficientnet_b0_sampler_s0,occlusion,"partielle (RandomErasing dans t0, comme les CNN)",0.4,271,0.669747572917932,0.3883708712329552,0.36

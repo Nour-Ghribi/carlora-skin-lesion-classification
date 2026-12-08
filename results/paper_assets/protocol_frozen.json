@@ -1,0 +1,91 @@
+{
+ "frozen_at": "2026-12-08 05:04:08",
+ "splits_sha256": "0a0c8fcdc7628b85681415011172f22b0d36c8df56b9a34314a158346457c131",
+ "lambda_star": 5.0,
+ "vit_runs": [
+  "car_w_s0_lam5",
+  "lora_cb_s0",
+  "lora_ce_s0",
+  "lora_cons_s0_lam5",
+  "car_s0_lam5",
+  "car_w_s1_lam5",
+  "car_w_s2_lam5",
+  "lora_ce_s1",
+  "lora_ce_s2"
+ ],
+ "lambda_search_runs_not_tested": [
+  "car_w_s0_lam1"
+ ],
+ "runs_not_finished": [],
+ "linear_probe": {
+  "run": "linear_probe",
+  "C": 1.0,
+  "class_weight": "None",
+  "best_val_f1": 0.5744218990470042,
+  "trainable_params": 2695,
+  "backbone": "vit_small_patch14_reg4_dinov2.lvd142m",
+  "img": 224
+ },
+ "val_f1": {
+  "car_w_s0_lam5": 0.79181,
+  "lora_cb_s0": 0.76836,
+  "lora_ce_s0": 0.75608,
+  "lora_cons_s0_lam5": 0.76976,
+  "car_s0_lam5": 0.79384,
+  "car_w_s1_lam5": 0.77402,
+  "car_w_s2_lam5": 0.79985,
+  "lora_ce_s1": 0.74493,
+  "lora_ce_s2": 0.7646
+ },
+ "val_logits_sha256": {
+  "car_w_s0_lam5": "f23a90a4dc11a212e37efbaf71fa295c33b40d2744b2d5f7bb0d15f98eec8446",
+  "lora_cb_s0": "9592c7352cff9b0168e31bd3cdd45645e2540108e6a83788b1ef9696347c7608",
+  "lora_ce_s0": "97102c0265cb0a6ec5ef9ea68b25b24722e6e504567c585e8447492bda03c6a7",
+  "lora_cons_s0_lam5": "5c41e83e63da0717f0d0b407c9dc27506fa4a789448fa7555a52f69a74a8541a",
+  "car_s0_lam5": "7b5fddae9d97f5e50bf69a2cbbda0955275b16f52a91f47df47dc23060075a4b",
+  "car_w_s1_lam5": "2ab81d7dc0cb3c7c93b4231553f5e455b029788fad3d694a2ae31d83776b5829",
+  "car_w_s2_lam5": "9739662d5168290457ebcbf28660d23bedbc5e03765d0a1dee51dcfc24829aa2",
+  "lora_ce_s1": "00cb3a1ceda800f8fc68db11863cb1d58f6e30fce558fdb36b30c66322343d13",
+  "lora_ce_s2": "79adae10fae1718e36ed406ad7426b07363630aaebbcab93d7ad95c588a8c0a8"
+ },
+ "selection_rules": {
+  "robustness_xai_vit": [
+   "lora_ce_s0",
+   "car_w_s0_lam5"
+  ],
+  "cnn_reference": "efficientnet_b0_sampler_s0",
+  "rule": "variante CAR et CNN de référence choisis par F1 macro de VALIDATION"
+ },
+ "config": {
+  "BACKBONE": "vit_small_patch14_reg4_dinov2.lvd142m",
+  "IMG": 224,
+  "LORA_R": 8,
+  "LORA_ALPHA": 16,
+  "LORA_DROPOUT": 0.1,
+  "EPOCHS": 15,
+  "PATIENCE": 5,
+  "WARMUP_EPOCHS": 1,
+  "LR_LORA": 0.0005,
+  "LR_HEAD": 0.001,
+  "WEIGHT_DECAY": 0.0001,
+  "BATCH": 32,
+  "CB_BETA": 0.999,
+  "LAMBDA_GRID": [
+   1.0,
+   5.0
+  ]
+ },
+ "amendments": [
+  {
+   "at": "2026-12-08 15:12:42",
+   "added_runs": [
+    "car_s0_lam5",
+    "car_w_s1_lam5",
+    "car_w_s2_lam5",
+    "lora_ce_s1",
+    "lora_ce_s2"
+   ],
+   "note": "runs prévus avant le gel (même configuration, λ* inchangé), terminés après la première lecture du test ; règles de sélection (CNN de référence, modèles robustesse/XAI) inchangées"
+  }
+ ]
+}

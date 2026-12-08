@@ -1,0 +1,14 @@
+{
+ "lambda_star": 5.0,
+ "candidates": [
+  {
+   "lambda": 1.0,
+   "val_f1": 0.7684950782123331
+  },
+  {
+   "lambda": 5.0,
+   "val_f1": 0.7918107545706409
+  }
+ ],
+ "rule": "max F1 val de car_w seed 0 ; égalité < 0,005 -> plus petit λ"
+}

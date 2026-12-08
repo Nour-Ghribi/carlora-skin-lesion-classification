@@ -1,0 +1,9 @@
+{
+ "run": "linear_probe",
+ "C": 1.0,
+ "class_weight": "None",
+ "best_val_f1": 0.5744218990470042,
+ "trainable_params": 2695,
+ "backbone": "vit_small_patch14_reg4_dinov2.lvd142m",
+ "img": 224
+}

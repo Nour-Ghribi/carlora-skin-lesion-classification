@@ -1,0 +1,8 @@
+{
+ "status": "fini",
+ "best_val_f1": 0.7938446976426617,
+ "best_epoch": 13,
+ "epochs_run": 15,
+ "mean_epoch_sec": 192.40219513575235,
+ "peak_mem_gb": 2.6
+}

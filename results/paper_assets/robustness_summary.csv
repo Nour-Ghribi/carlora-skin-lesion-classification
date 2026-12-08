@@ -1,0 +1,7 @@
+statut,famille,car_w_s0_lam5,efficientnet_b0_sampler_s0,lora_ce_s0
+non vue,jpeg_quality,0.879,0.716,0.839
+non vue,noise,0.881,0.742,0.825
+"partielle (RandomErasing dans t0, comme les CNN)",occlusion,0.888,0.735,0.853
+vue,blur,0.867,0.609,0.859
+vue,brightness,0.881,0.661,0.868
+vue,contrast,0.969,0.889,0.941
