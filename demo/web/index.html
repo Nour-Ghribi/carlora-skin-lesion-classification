@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAR-LoRA lesion reader - research demo</title>
+<style>
+@font-face { font-family: "Instrument Sans"; font-weight: 400; src: url("web/fonts/instrument-sans-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Sans"; font-weight: 500; src: url("web/fonts/instrument-sans-latin-500-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Sans"; font-weight: 600; src: url("web/fonts/instrument-sans-latin-600-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Serif"; font-weight: 400; src: url("web/fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; src: url("web/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --housing: #12343D; --housing-2: #1A4450; --rim: #3E7F8C; --on-housing: #DCE8EA; --on-housing-muted: #93ADB3;
+  --paper: #EEF2F3; --card: #FFFFFF; --ink: #18232C; --muted: #5F6E7A; --rule: #D3DCE0;
+  --melanin: #7A4128; --track: #E2E8EB; --bar: #A3B0BA; --amber: #C2811A; --amber-bg: #FBF2E2;
+  --sans: "Instrument Sans", system-ui, sans-serif; --serif: "Instrument Serif", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--sans); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+button, input { font: inherit; }
+:focus-visible { outline: 3px solid #7FC0CC; outline-offset: 3px; }
+
+.app { display: grid; grid-template-columns: minmax(420px, 46%) 1fr; min-height: 100vh; }
+
+/* Instrument side */
+.instrument { background: radial-gradient(120% 90% at 50% 40%, var(--housing-2) 0%, var(--housing) 70%);
+  color: var(--on-housing); padding: 2.2rem 2.4rem; display: flex; flex-direction: column; gap: 1.6rem; }
+.brand { display: flex; align-items: baseline; gap: 0.7rem; }
+.brand h1 { font-family: var(--serif); font-weight: 400; font-size: 2rem; margin: 0; letter-spacing: 0.005em; }
+.brand span { color: var(--on-housing-muted); font-size: 0.95rem; }
+.stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.4rem; }
+
+.lens { position: relative; width: min(440px, 78vw); aspect-ratio: 1; border-radius: 50%; cursor: pointer;
+  border: none; padding: 0; background: #0D2930;
+  box-shadow: 0 0 0 10px #0E2C34, 0 0 0 12px var(--rim), 0 30px 60px rgba(0, 0, 0, 0.35), inset 0 0 40px rgba(0, 0, 0, 0.6); }
+.lens canvas { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.lens.drag { box-shadow: 0 0 0 10px #0E2C34, 0 0 0 12px #8FD0DB, 0 30px 60px rgba(0, 0, 0, 0.35); }
+.lens-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0.6rem; text-align: center; padding: 3.5rem; color: var(--on-housing); }
+.lens-empty strong { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1.15; }
+.lens-empty small { color: var(--on-housing-muted); font-size: 0.92rem; line-height: 1.45; }
+.focus-ring { position: absolute; inset: -12px; border-radius: 50%; pointer-events: none; opacity: 0;
+  border: 2px dashed rgba(143, 208, 219, 0.85); transition: opacity 0.2s; }
+.busy .focus-ring { opacity: 1; animation: spin 2.4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.controls { width: min(440px, 78vw); display: grid; gap: 0.9rem; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: rgba(255, 255, 255, 0.07); border-radius: 999px; padding: 4px; }
+.seg button { border: 0; background: transparent; color: var(--on-housing-muted); padding: 0.5rem 0.8rem; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--on-housing); color: var(--housing); font-weight: 600; }
+.seg button:disabled { cursor: default; opacity: 0.5; }
+.slider { display: grid; gap: 0.35rem; color: var(--on-housing-muted); font-size: 0.88rem; }
+.slider input { width: 100%; accent-color: #8FD0DB; }
+.legend { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.6rem; font-size: 0.82rem; color: var(--on-housing-muted); }
+.legend i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #000004, #420a68, #932667, #dd513a, #fca50a, #fcffa4); }
+.foot { display: flex; justify-content: space-between; gap: 1rem; color: var(--on-housing-muted); font-size: 0.85rem; }
+.linkish { background: none; border: 0; color: var(--on-housing); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 0; }
+
+/* Reading side */
+.reading { padding: 2.2rem clamp(1.5rem, 4vw, 3.6rem); display: flex; flex-direction: column; gap: 1.8rem; max-width: 760px; }
+.caution { background: var(--amber-bg); border-left: 4px solid var(--amber); border-radius: 8px; padding: 0.8rem 1rem;
+  color: #5A400F; font-size: 0.93rem; line-height: 1.5; }
+.caution b { color: #46320B; }
+.verdict-k { color: var(--muted); font-size: 0.95rem; margin: 0 0 0.2rem; }
+.verdict { font-family: var(--serif); font-weight: 400; font-size: clamp(2.4rem, 4.6vw, 3.6rem); line-height: 1.02; margin: 0; color: var(--melanin); }
+.verdict-meta { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.98rem; }
+.verdict-meta b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.unsure { margin-top: 1rem; background: #E4EBEE; border-radius: 8px; padding: 0.65rem 0.9rem; font-size: 0.93rem; line-height: 1.45; }
+.placeholder { font-family: var(--serif); font-size: 2.2rem; line-height: 1.15; color: #9AA8B2; margin: 0; }
+.placeholder + p { color: var(--muted); max-width: 52ch; line-height: 1.55; }
+
+.scores { display: grid; gap: 0.85rem; }
+.scores h2, .about h2 { font-size: 1rem; font-weight: 600; margin: 0 0 0.2rem; }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 1rem; align-items: baseline; }
+.row .n { font-size: 0.98rem; }
+.row .n small { color: var(--muted); font-size: 0.85rem; margin-left: 0.35rem; }
+.row .v { font-variant-numeric: tabular-nums; font-size: 0.95rem; color: var(--muted); }
+.row.top .n { font-weight: 600; }
+.row.top .v { color: var(--ink); font-weight: 600; }
+.track { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.fill { height: 100%; border-radius: 4px; background: var(--bar); width: 0; transition: width 0.6s cubic-bezier(.2, .7, .2, 1); }
+.row.top .fill { background: var(--melanin); }
+
+.about { border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+.about dl { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.55rem 1.2rem; margin: 0.6rem 0 0; font-size: 0.93rem; line-height: 1.5; }
+.about dt { color: var(--muted); }
+.about dd { margin: 0; }
+.error { background: #FBE7E4; border-left: 4px solid #B23A2B; border-radius: 8px; padding: 0.75rem 1rem; color: #6A1F16; font-size: 0.93rem; }
+
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; }
+  .instrument { padding: 1.6rem 1.2rem 2rem; }
+  .reading { padding: 1.6rem 1.2rem 2.4rem; }
+  .about dl { grid-template-columns: 1fr; gap: 0.15rem; }
+  .about dt { margin-top: 0.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .busy .focus-ring { animation: none; }
+  .fill { transition: none; }
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="web/vendor/react.production.min.js"></script>
+<script src="web/vendor/react-dom.production.min.js"></script>
+<script src="web/vendor/htm.umd.js"></script>
+<script>
+const { useState, useRef, useEffect, useCallback } = React;
+const html = htm.bind(React.createElement);
+const SIZE = 880; // canvas resolution of the lens
+
+// Inferno colour map, 6 stops, linearly interpolated.
+const STOPS = [[0, 0, 0, 4], [0.2, 66, 10, 104], [0.4, 147, 38, 103], [0.6, 221, 81, 58], [0.8, 252, 165, 10], [1, 252, 255, 164]];
+const LUT = Array.from({ length: 256 }, (_, i) => {
+  const t = i / 255; let k = 0; while (k < STOPS.length - 2 && t > STOPS[k + 1][0]) k++;
+  const [t0, r0, g0, b0] = STOPS[k], [t1, r1, g1, b1] = STOPS[k + 1]; const u = (t - t0) / (t1 - t0);
+  return [r0 + u * (r1 - r0), g0 + u * (g1 - g0), b0 + u * (b1 - b0)];
+});
+
+function loadImage(src) {
+  return new Promise((ok, fail) => { const im = new Image(); im.onload = () => ok(im); im.onerror = fail; im.src = src; });
+}
+
+function Lens({ image, cam, mode, strength, busy, onFile }) {
+  const canvas = useRef(null), input = useRef(null);
+  const [drag, setDrag] = useState(false);
+  const camData = useRef(null);
+
+  useEffect(() => {
+    camData.current = null;
+    if (!cam) return;
+    loadImage(cam).then(im => {
+      const c = document.createElement("canvas"); c.width = SIZE; c.height = SIZE;
+      const x = c.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high"; x.drawImage(im, 0, 0, SIZE, SIZE);
+      camData.current = x.getImageData(0, 0, SIZE, SIZE).data; draw();
+    });
+  }, [cam]);
+
+  const draw = useCallback(() => {
+    const cv = canvas.current; if (!cv || !image) return;
+    const ctx = cv.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(image, 0, 0, SIZE, SIZE); // square resize: exactly what the model sees
+    if (mode === "attention" && camData.current && strength > 0) {
+      const px = ctx.getImageData(0, 0, SIZE, SIZE), d = px.data, m = camData.current;
+      for (let i = 0; i < d.length; i += 4) {
+        const v = m[i], c = LUT[v], a = strength * (0.2 + 0.8 * v / 255);
+        d[i] = d[i] * (1 - a) + c[0] * a; d[i + 1] = d[i + 1] * (1 - a) + c[1] * a; d[i + 2] = d[i + 2] * (1 - a) + c[2] * a;
+      }
+      ctx.putImageData(px, 0, 0);
+    }
+  }, [image, mode, strength]);
+  useEffect(draw, [draw]);
+
+  const pick = f => { if (f) onFile(f); };
+  return html`
+    <div className=${busy ? "busy" : ""} style=${{ position: "relative" }}>
+      <button className=${"lens" + (drag ? " drag" : "")} aria-label="Choose or drop a dermoscopic image"
+        onClick=${() => input.current.click()}
+        onDragOver=${e => { e.preventDefault(); setDrag(true); }} onDragLeave=${() => setDrag(false)}
+        onDrop=${e => { e.preventDefault(); setDrag(false); pick(e.dataTransfer.files[0]); }}>
+        ${image ? html`<canvas ref=${canvas} width=${SIZE} height=${SIZE} />` : html`
+          <span className="lens-empty">
+            <strong>Drop a dermoscopic image here</strong>
+            <small>or click to choose a file. JPG or PNG, taken with a dermatoscope.</small>
+          </span>`}
+      </button>
+      <span className="focus-ring" aria-hidden="true"></span>
+      <input ref=${input} type="file" accept="image/*" hidden onChange=${e => pick(e.target.files[0])} />
+    </div>`;
+}
+
+function Scores({ res }) {
+  const [shown, setShown] = useState(false);
+  useEffect(() => { setShown(false); const t = requestAnimationFrame(() => setShown(true)); return () => cancelAnimationFrame(t); }, [res]);
+  return html`
+    <section className="scores" aria-label="Scores for the 7 lesion types">
+      <h2>Scores for the 7 lesion types</h2>
+      ${res.scores.map(s => html`
+        <div className=${"row" + (s.code === res.top ? " top" : "")} key=${s.code}>
+          <span className="n">${s.name}<small>${s.code}</small></span>
+          <span className="v">${(100 * s.p).toFixed(1)}%</span>
+          <div className="track"><div className="fill" style=${{ width: shown ? (100 * s.p).toFixed(1) + "%" : 0 }}></div></div>
+        </div>`)}
+    </section>`;
+}
+
+function About() {
+  return html`
+    <section className="about">
+      <h2>About this model</h2>
+      <dl>
+        <dt>Model</dt><dd>DINOv2 ViT-S/14, frozen, adapted with LoRA and trained with CAR-LoRA (class-balanced loss and consistency between two augmented views). 223,879 trained parameters.</dd>
+        <dt>Training data</dt><dd>HAM10000, 7,175 dermoscopic images, split by lesion so no lesion appears in both training and test.</dd>
+        <dt>Test results</dt><dd>Macro-F1 0.737 and balanced accuracy 0.751 on 1,352 held-out images. Melanoma sensitivity 0.70.</dd>
+        <dt>Scores</dt><dd>Probabilities calibrated by temperature scaling on the validation set.</dd>
+        <dt>Attention view</dt><dd>Grad-CAM on the last transformer block: the regions that most raised the top score. It shows where the model looked, not why, and it is not a lesion outline.</dd>
+        <dt>Not covered</dt><dd>Photos taken without a dermatoscope, lesion types outside these 7, and skin types or devices that HAM10000 does not represent.</dd>
+      </dl>
+    </section>`;
+}
+
+function App() {
+  const [image, setImage] = useState(null);
+  const [res, setRes] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
+  const [mode, setMode] = useState("attention");
+  const [strength, setStrength] = useState(0.65);
+
+  async function onFile(f) {
+    setErr(""); setBusy(true); setRes(null);
+    try {
+      const url = URL.createObjectURL(f);
+      setImage(await loadImage(url));
+      const body = new FormData(); body.append("file", f);
+      const r = await fetch("api/predict", { method: "POST", body });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.detail || "The analysis failed.");
+      setRes(j); setMode("attention");
+    } catch (e) {
+      setErr(e.message || "The image could not be analysed. Check that the server is still running, then try again.");
+    } finally { setBusy(false); }
+  }
+
+  const top = res && res.scores[0], second = res && res.scores[1];
+  const unsure = res && (top.p < 0.6 || top.p - second.p < 0.2);
+
+  return html`
+    <div className="app">
+      <section className="instrument" aria-label="Image viewer">
+        <div className="brand"><h1>CAR-LoRA</h1><span>dermoscopic lesion reader</span></div>
+        <div className="stage">
+          <${Lens} image=${image} cam=${res && res.cam} mode=${mode} strength=${strength} busy=${busy} onFile=${onFile} />
+          <div className="controls">
+            <div className="seg" role="group" aria-label="Viewer mode">
+              <button aria-pressed=${mode === "image"} disabled=${!res} onClick=${() => setMode("image")}>Image</button>
+              <button aria-pressed=${mode === "attention"} disabled=${!res} onClick=${() => setMode("attention")}>Attention map</button>
+            </div>
+            ${res && mode === "attention" && html`
+              <label className="slider">Overlay strength
+                <input type="range" min="0" max="1" step="0.01" value=${strength} onInput=${e => setStrength(+e.target.value)} />
+              </label>
+              <div className="legend"><span>less</span><i></i><span>more attention</span></div>`}
+          </div>
+        </div>
+        <div className="foot">
+          <span>${busy ? "Analysing the image..." : res ? `Analysed in ${res.ms} ms` : "Nothing is stored: the image is analysed and discarded."}</span>
+          ${image && !busy && html`<button className="linkish" onClick=${() => { setImage(null); setRes(null); setErr(""); }}>Start over</button>`}
+        </div>
+      </section>
+
+      <main className="reading" aria-live="polite">
+        <div className="caution"><b>Research prototype, not a medical device.</b> Built for a university project on HAM10000. The output must not be used to diagnose, treat or rule out any condition. For any skin concern, see a dermatologist.</div>
+        ${err && html`<div className="error" role="alert">${err}</div>`}
+        ${res ? html`
+          <div>
+            <p className="verdict-k">Most likely lesion type</p>
+            <h2 className="verdict">${top.name}</h2>
+            <p className="verdict-meta">Class ${top.code}, calibrated score <b>${top.p.toFixed(2)}</b></p>
+            ${unsure && html`<div className="unsure">The model is uncertain: ${second.name.toLowerCase()} is close behind with a score of ${second.p.toFixed(2)}.</div>`}
+          </div>
+          <${Scores} res=${res} />` : html`
+          <div>
+            <p className="placeholder">${busy ? "Reading the image..." : "Waiting for an image"}</p>
+            <p>Drop a dermoscopic image on the lens. The model scores it across 7 lesion types and shows which regions drove its answer.</p>
+          </div>`}
+        <${About} />
+      </main>
+    </div>`;
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App} />`);
+</script>
+</body>
+</html>

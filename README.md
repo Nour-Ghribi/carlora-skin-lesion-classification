@@ -45,8 +45,9 @@ Phase 2 reuses the phase-1 split, augmentations, corruption families and XAI pro
 cnn_baseline/                      phase 1: CNN pipeline (src/, run_all.sh, notebook, first Gradio app)
 notebooks/CARLoRA_FINAL_v3.ipynb   phase 2: full pipeline (checks, training, evaluation, robustness, XAI, tables)
 notebooks/history/                 earlier version of the phase-2 notebook (overnight GPU run)
-demo/app.py                        final Gradio demo (prediction, class scores, Grad-CAM, disclaimer)
-demo/CARLoRA_demo_colab.ipynb      same demo, ready to run on Colab
+demo/server.py                     demo backend (FastAPI): model, calibrated scores, Grad-CAM
+demo/web/                          demo interface (React, no build step)
+demo/CARLoRA_demo_colab.ipynb      launches the demo on Colab
 results/                           result tables and figures exported by the notebook
 requirements.txt
 ```
@@ -78,16 +79,19 @@ Python 3.13, PyTorch 2.14.1, timm 1.0.31, peft 0.22.0, scikit-learn 1.6.1, numpy
 
 ## Run the demo
 
-**On Colab (simplest):** open `demo/CARLoRA_demo_colab.ipynb`, run all, open the `gradio.live` link and upload a dermoscopic image. It loads the trained weights from `MyDrive/CARLoRA/carlora_runs/vit_runs/car_w_s0_lam5/best_trainable.pt`.
+The demo is a web interface (React) served by a small FastAPI backend that runs the real CAR-LoRA model (`car_w_s0_lam5`): upload a dermoscopic image, read the calibrated scores of the 7 classes, and switch to the attention map (Grad-CAM) with an adjustable overlay. A permanent notice states that it is not a medical device.
+
+**On Colab (simplest):** open [`demo/CARLoRA_demo_colab.ipynb`](https://colab.research.google.com/github/Nour-Ghribi/carlora-skin-lesion-classification/blob/main/demo/CARLoRA_demo_colab.ipynb), choose a T4 GPU, run all, and open the printed link. The weights are read from `MyDrive/CARLoRA/carlora_runs/vit_runs/car_w_s0_lam5/best_trainable.pt`. An optional cell creates a temporary public link.
 
 **Locally:**
 
 ```bash
 pip install -r requirements.txt
-python demo/app.py --weights path/to/best_trainable.pt --temperature 1.149
+python demo/server.py --weights path/to/best_trainable.pt --temperature 1.149
+# then open http://127.0.0.1:8000
 ```
 
-The demo shows the predicted class, the calibrated scores of the 7 classes, a Grad-CAM heat map, and the clinical disclaimer. Weights are loaded with `weights_only=True`.
+The interface (`demo/web/`) has no build step and no external dependency at run time: React, htm and the Instrument Sans/Serif fonts are vendored. Weights are loaded with `weights_only=True`, uploads are limited to 15 MB, and images are not stored.
 
 ## Limitations
 

@@ -11,4 +11,6 @@ imagehash
 opencv-python-headless
 grad-cam
 kagglehub
-gradio>=4.0
+fastapi
+uvicorn
+python-multipart
