@@ -1,0 +1,11 @@
+couche_randomisée_cascade,spearman
+fc,0.17069936907716676
+global_pool,0.17069936907716676
+layer4,-0.11783341627153382
+layer3,
+layer2,
+layer1,
+maxpool,
+act1,
+bn1,
+conv1,

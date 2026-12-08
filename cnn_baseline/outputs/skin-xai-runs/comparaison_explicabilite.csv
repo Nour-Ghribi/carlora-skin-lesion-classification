@@ -1,0 +1,11 @@
+modèle,deletion AUC (↓),insertion AUC (↑),saillance hors lésion,pointing hit (↑)
+baseline_ce_s0,0.452,0.636,0.58,0.86
+efficientnet_b0_ce_s0,0.367,0.592,0.696,0.623
+efficientnet_b0_ce_s1,0.31,0.476,0.642,0.714
+efficientnet_b0_focal_s0,0.325,0.499,0.716,0.585
+efficientnet_b0_ls_s0,0.309,0.468,0.788,0.469
+efficientnet_b0_sampler_s0,0.384,0.607,0.715,0.627
+efficientnet_b0_wce_s0,0.334,0.637,0.674,0.686
+efficientnet_b0_wce_s1,0.345,0.541,0.641,0.75
+efficientnet_b0_wce_s2,0.28,0.454,0.637,0.784
+resnet50_ce_s0,0.357,0.683,0.527,0.831
