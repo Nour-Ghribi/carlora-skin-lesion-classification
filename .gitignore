@@ -1,0 +1,18 @@
+# data and weights are not versioned
+*.jpg
+*.jpeg
+*.pt
+*.pth
+*.zip
+/data/
+/carlora_runs/
+# secrets
+kaggle.json
+.env
+# LaTeX build files
+*.aux
+*.log
+*.out
+# python
+__pycache__/
+.ipynb_checkpoints/

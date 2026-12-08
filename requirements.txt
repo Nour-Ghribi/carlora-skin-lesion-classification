@@ -1,0 +1,14 @@
+torch>=2.2
+torchvision
+timm>=1.0
+peft>=0.10
+scikit-learn
+numpy
+pandas
+matplotlib
+scipy
+imagehash
+opencv-python-headless
+grad-cam
+kagglehub
+gradio>=4.0
