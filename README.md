@@ -13,6 +13,8 @@ Faculté des Sciences de Tunis, Université de Tunis El Manar.
 
 *Demo interface. In this preview the model was loaded without its trained weights, so all 7 scores are equal (14.3%); with the trained weights the scores and the attention map are the model's real output.*
 
+**Demo video (French narration, 1 min 24):** [`docs/demo_fr.mp4`](docs/demo_fr.mp4), recorded with the trained weights on two public-domain images. See [Run the demo](#run-the-demo).
+
 ## Summary
 
 We classify 7 types of dermoscopic lesions on HAM10000 under a **lesion-disjoint, leakage-free split** and a **protocol frozen on validation before the test set was read**. A frozen DINOv2 ViT-S/14 is adapted with LoRA (223,879 trainable parameters). **CAR-LoRA** adds a class-balanced cross-entropy and a Jensen–Shannon consistency term between two augmented views.
@@ -88,6 +90,8 @@ Python 3.13, PyTorch 2.14.1, timm 1.0.31, peft 0.22.0, scikit-learn 1.6.1, numpy
 ## Run the demo
 
 The demo is a web interface (React) served by a small FastAPI backend that runs the real CAR-LoRA model (`car_w_s0_lam5`): upload a dermoscopic image, read the calibrated scores of the 7 classes, and switch to the attention map (Grad-CAM) with an adjustable overlay. A permanent notice states that it is not a medical device.
+
+**Video:** [`docs/demo_fr.mp4`](docs/demo_fr.mp4) (1 min 24, French narration with subtitles) shows the demo with the trained weights and a temperature of 1.149. The model reads a melanoma at 0.96 with the attention map on the lesion, then a seborrheic keratosis that it classifies correctly but with low confidence (0.51, nevus at 0.26). The narration is synthesized offline with Piper (voice fr_FR-upmc-medium, speaker Jessica). The two images come from the ISIC Archive and are in the public domain (CC-0): ISIC_0000031 (invasive melanoma) and ISIC_0001113 (seborrheic keratosis), both confirmed by histopathology. Neither image is part of HAM10000, so the model never saw them.
 
 | Start screen | On a phone |
 |---|---|
