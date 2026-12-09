@@ -1,0 +1,7 @@
+{
+ "run": "car_w_s0_lam5",
+ "val_f1_local": 0.7875517390175142,
+ "val_f1_colab": 0.7918107545706409,
+ "argmax_agreement": 0.9979838709677419,
+ "max_abs_logit_diff": 0.166015625
+}

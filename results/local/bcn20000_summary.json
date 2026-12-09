@@ -1,0 +1,28 @@
+{
+ "n_total": 18946,
+ "n_eval": 16076,
+ "n_near_dup_ham": 64,
+ "excluded_by_diagnosis": {
+  "Melanoma metastasis": 629,
+  "Squamous cell carcinoma, NOS": 558,
+  "Scar": 314
+ },
+ "class_counts": {
+  "nv": 5600,
+  "mel": 3997,
+  "bcc": 3672,
+  "bkl": 1551,
+  "akiec": 1088,
+  "df": 168
+ },
+ "mapping": {
+  "Nevus": "nv",
+  "Melanoma, NOS": "mel",
+  "Basal cell carcinoma": "bcc",
+  "Seborrheic keratosis": "bkl",
+  "Solar lentigo": "bkl",
+  "Lichen planus like keratosis": "bkl",
+  "Solar or actinic keratosis": "akiec",
+  "Dermatofibroma": "df"
+ }
+}

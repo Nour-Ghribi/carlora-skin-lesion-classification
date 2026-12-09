@@ -1,0 +1,3 @@
+# Data files are checked by hash: never convert their line endings
+*.csv -text
+*.npy binary
