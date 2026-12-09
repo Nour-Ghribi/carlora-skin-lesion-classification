@@ -31,6 +31,7 @@ We classify 7 types of dermoscopic lesions on HAM10000 under a **lesion-disjoint
 - CAR-LoRA vs. plain LoRA: +0.03 macro-F1, consistent over 3 seeds but not significant on a single seed.
 - CAR-LoRA keeps the largest share of its F1 under 6 corruption families, with the largest margin on unseen corruptions (noise, JPEG).
 - Grad-CAM maps hit the lesion about twice as often as chance and pass a cascading randomization sanity check.
+- **Follow-up (3 seeds for every variant, external test on BCN20000):** most of the gain over plain LoRA comes from the class-balanced loss; the consistency term adds at most +0.008 on top, within seed noise. On 16,076 BCN20000 images from another hospital, every model drops to about 0.43 macro-F1, but DINOv2 + LoRA keeps a clear lead over the CNN (+0.095 [0.080, 0.109], melanoma AUROC 0.83 vs 0.71). Details: [`results/local/`](results/local/).
 
 Full results, ablation, robustness and explainability: [`results/`](results/).
 
@@ -54,6 +55,8 @@ demo/server.py                     demo backend (FastAPI): model, calibrated sco
 demo/web/                          demo interface (React, no build step)
 demo/CARLoRA_demo_colab.ipynb      launches the demo on Colab
 results/                           result tables and figures exported by the notebook
+results/local/                     follow-up: 3 seeds per variant and external validation on BCN20000
+scripts/                           local (non-Colab) training, evaluation and external validation
 requirements.txt
 ```
 
@@ -104,9 +107,9 @@ The interface (`demo/web/`) has no build step and no external dependency at run 
 
 ## Limitations
 
-- Single dataset, no external validation; HAM10000 is dominated by light skin types.
+- Trained on a single dataset; external validation on one other hospital only (BCN20000, no vascular lesions); both datasets are dominated by light skin types.
 - Lesion-level split, not patient-level (HAM10000 has no patient identifier).
-- Three variants evaluated with one seed; robustness and XAI on one model per method.
+- Robustness and XAI on one model per method. Seeds 1-2 of three variants were trained on a different GPU (RTX 4060, bf16) than the other runs (T4, fp16).
 - Lesion masks for XAI metrics come from Otsu thresholding, not expert segmentation.
 
 ## References

@@ -1,0 +1,8 @@
+,f1_macro,f1_macro,f1_macro,balanced_acc,balanced_acc,balanced_acc,auroc_macro,auroc_macro,auroc_macro,malignant_auroc,malignant_auroc,malignant_auroc,mel_sens,mel_sens,mel_sens,ece_after_ts,ece_after_ts,ece_after_ts
+,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count,mean,std,count
+method,,,,,,,,,,,,,,,,,,
+CAR-LoRA (uniform),0.7562,0.0151,3,0.7509,0.0188,3,0.9698,0.0019,3,0.9502,0.0005,3,0.646,0.0279,3,0.0196,0.0036,3
+CAR-LoRA (weighted),0.7479,0.0186,3,0.7528,0.0284,3,0.9702,0.0013,3,0.9525,0.0053,3,0.6437,0.0536,3,0.0206,0.0032,3
+LoRA + CE,0.7156,0.0069,3,0.7038,0.0045,3,0.9677,0.0011,3,0.9478,0.0013,3,0.5701,0.1134,3,0.0202,0.0026,3
+LoRA + class-balanced CE,0.7478,0.0273,3,0.7517,0.0185,3,0.9674,0.0029,3,0.9468,0.0031,3,0.6736,0.0694,3,0.0223,0.0077,3
+LoRA + consistency,0.7378,0.0125,3,0.7145,0.0154,3,0.9716,0.0012,3,0.9553,0.0025,3,0.6069,0.0483,3,0.0164,0.0055,3

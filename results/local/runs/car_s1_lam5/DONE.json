@@ -1,0 +1,8 @@
+{
+ "status": "finished",
+ "best_val_f1": 0.7768692589205317,
+ "best_epoch": 11,
+ "epochs_run": 15,
+ "mean_epoch_sec": 141.42679053942362,
+ "peak_mem_gb": 2.6
+}
